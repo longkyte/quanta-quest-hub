@@ -69,7 +69,7 @@ Then run `npm run demo` again — the banner switches to **Onchain mode** and ev
 
 ## Demo video
 
-A 60–90 second walkthrough script is in [`docs/demo-video.md`](docs/demo-video.md): live chain status → connect wallet → daily check-in → complete a quest → leaderboard → QMSScan transaction proof. Record it after deploying so the transaction hash on screen is real.
+Watch the 67-second demo: [`docs/quanta-quest-hub-demo.mp4`](docs/quanta-quest-hub-demo.mp4) — live demo at <https://longkyte.github.io/quanta-quest-hub/>. Walkthrough script: [`docs/demo-video.md`](docs/demo-video.md).
 
 ## Tests & CI
 
