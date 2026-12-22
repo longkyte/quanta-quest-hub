@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+cache/
+.env
+
+# Personal application draft (contains contact details) — keep local
+docs/builder-application-draft.md

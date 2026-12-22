@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quanta Quest Hub — Onchain quests & streaks for QMS</title>
+<meta name="description" content="Quest, daily check-in and streak platform for projects building on QMS Testnet 2. Every check-in is an onchain transaction." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%237c5cff' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%2300e5a0'/></svg>" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#7c5cff" stroke-width="10"/><ellipse cx="50" cy="50" rx="46" ry="18" fill="none" stroke="#00e5a0" stroke-width="5" transform="rotate(-24 50 50)"/><circle cx="50" cy="50" r="12" fill="#00e5a0"/></svg>
+    <div>
+      <strong>Quanta Quest Hub</strong>
+      <span>Quests · Check-in · Streaks on QMS</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="chain-pill" id="chainPill" title="Live status from the public QMS RPC">
+      <span class="dot" id="chainDot"></span>
+      <span id="chainStatus">QMS Testnet 2 · connecting…</span>
+    </div>
+    <button id="connectBtn" class="btn btn-primary">Connect wallet</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">QMS Builder Program · Cohort II · Core infrastructure</p>
+    <h1>Turn one-time testers into<br /><span class="grad">daily onchain users.</span></h1>
+    <p class="sub">Quanta Quest Hub gives every QMS project quests, daily check-ins and streaks in one place.
+      Points live in a single onchain ledger, and every check-in leaves a transaction hash as proof of real activity on QMS Testnet 2.</p>
+    <div class="hero-stats">
+      <div><strong id="statBlock">—</strong><span>QMS block height (live)</span></div>
+      <div><strong>19480</strong><span>Chain ID · QMS Testnet</span></div>
+      <div><strong id="statQuests">5</strong><span>Sample quests</span></div>
+      <div><strong id="statMode">Demo</strong><span id="statModeLabel">Mode — deploy to go onchain</span></div>
+    </div>
+  </section>
+
+  <div class="banner" id="modeBanner"></div>
+
+  <section class="grid">
+    <article class="card profile">
+      <h2>Your profile</h2>
+      <p class="wallet" id="walletAddr">No wallet connected</p>
+      <div class="profile-nums">
+        <div><strong id="myPoints">0</strong><span>Points</span></div>
+        <div><strong id="myStreak">0</strong><span>Day streak</span></div>
+        <div><strong id="myRank">—</strong><span>Rank</span></div>
+        <div><strong id="myBalance">—</strong><span>QMS balance</span></div>
+      </div>
+      <div class="week" id="weekDots" aria-label="Last 7 days"></div>
+      <button id="checkInBtn" class="btn btn-accent btn-wide">Daily check-in · +12 pts</button>
+      <p class="hint" id="checkInHint">Base 10 pts + streak bonus up to +14. Resets 00:00 UTC.</p>
+    </article>
+
+    <article class="card leaderboard">
+      <h2>Leaderboard</h2>
+      <ol id="leaderboardList" class="lb"></ol>
+      <p class="hint" id="lbHint">Demo data until contracts are deployed. Onchain mode reads QuestRegistry.getLeaderboard().</p>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Quests</h2>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="onchain">Onchain</button>
+        <button class="chip" data-filter="community">Community</button>
+        <button class="chip" data-filter="builder">Builder</button>
+      </div>
+    </div>
+    <div class="quests" id="questGrid"></div>
+  </section>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span>1</span><h3>Projects publish quests</h3><p>Any project wallet calls <code>QuestRegistry.createQuest()</code> — no platform gatekeeping.</p></div>
+      <div><span>2</span><h3>Users check in daily</h3><p><code>DailyCheckIn.checkIn()</code> once per UTC day builds a streak with bonus points.</p></div>
+      <div><span>3</span><h3>One points ledger</h3><p>Quests and check-ins credit the same registry, so rankings are comparable across projects.</p></div>
+      <div><span>4</span><h3>Proof, not screenshots</h3><p>Every action is a QMS transaction, verifiable on QMSScan with post-quantum finality.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the QMS Builder Program Cohort II. Network details verified from
+    <a href="https://docs.qms.finance/onboarding/" target="_blank" rel="noopener">docs.qms.finance</a> ·
+    RPC <code>https://rpc.testnet.qms.finance</code> ·
+    Explorer <a href="https://testnet.qmsscan.io" target="_blank" rel="noopener">testnet.qmsscan.io</a> ·
+    Faucet <a href="https://faucet.testnet.qms.finance" target="_blank" rel="noopener">faucet.testnet.qms.finance</a></p>
+  <p>Testnet only — test QMS has no monetary value. MIT licensed.</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

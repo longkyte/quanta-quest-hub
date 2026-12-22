@@ -1,0 +1,20 @@
+{
+  "name": "quanta-quest-hub",
+  "version": "0.1.0",
+  "description": "Onchain quest, daily check-in and streak hub for projects building on QMS Testnet 2",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:qms": "hardhat run scripts/deploy.js --network qmsTestnet",
+    "demo": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "chai": "^4.5.0",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.0"
+  }
+}
