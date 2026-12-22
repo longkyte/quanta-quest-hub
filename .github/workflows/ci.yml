@@ -11,8 +11,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
+          node-version: 22
+      # npm ci hits npm's optional-dependencies bug for Hardhat's native
+      # EDR binding on Linux runners; a fresh install resolves it.
+      - run: npm install --no-audit --no-fund
       - run: npm run compile
       - run: npm test
